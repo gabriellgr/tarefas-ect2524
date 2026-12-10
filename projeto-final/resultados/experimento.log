@@ -1,0 +1,67 @@
+Projeto Final — ECT2524 — TSP com Busca Local Iterada (ILS)
+Parâmetros: {'sementes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'iteracoes_ils': {'berlin52': 300, 'kroA100': 200, 'ch150': 150, 'kroA200': 120}, 'limite_sem_melhora': 30, 'perturbacoes_por_iteracao': 1}
+
+berlin52 (n=52, ótimo=7542, 10 réplicas, 300 iterações ILS)...
+  semente  1: custo=7542 (gap 0.00%)  tempo=0.80s
+  semente  2: custo=7715 (gap 2.29%)  tempo=0.84s
+  semente  3: custo=7542 (gap 0.00%)  tempo=0.84s
+  semente  4: custo=7542 (gap 0.00%)  tempo=0.83s
+  semente  5: custo=7542 (gap 0.00%)  tempo=0.85s
+  semente  6: custo=7596 (gap 0.72%)  tempo=0.86s
+  semente  7: custo=7542 (gap 0.00%)  tempo=0.84s
+  semente  8: custo=7542 (gap 0.00%)  tempo=0.81s
+  semente  9: custo=7542 (gap 0.00%)  tempo=0.81s
+  semente 10: custo=7542 (gap 0.00%)  tempo=0.80s
+  => melhor=7542 (gap 0.00%)  média=7564.7  desvio=55.5  tempo médio=0.83s
+
+kroA100 (n=100, ótimo=21282, 10 réplicas, 200 iterações ILS)...
+  semente  1: custo=21379 (gap 0.46%)  tempo=3.10s
+  semente  2: custo=21353 (gap 0.33%)  tempo=3.03s
+  semente  3: custo=21292 (gap 0.05%)  tempo=3.15s
+  semente  4: custo=21292 (gap 0.05%)  tempo=3.16s
+  semente  5: custo=21292 (gap 0.05%)  tempo=3.44s
+  semente  6: custo=21389 (gap 0.50%)  tempo=3.48s
+  semente  7: custo=21406 (gap 0.58%)  tempo=3.30s
+  semente  8: custo=21378 (gap 0.45%)  tempo=3.26s
+  semente  9: custo=21292 (gap 0.05%)  tempo=3.00s
+  semente 10: custo=21315 (gap 0.16%)  tempo=3.25s
+  => melhor=21292 (gap 0.05%)  média=21338.8  desvio=46.8  tempo médio=3.22s
+
+ch150 (n=150, ótimo=6528, 10 réplicas, 150 iterações ILS)...
+  semente  1: custo=6580 (gap 0.80%)  tempo=5.29s
+  semente  2: custo=6636 (gap 1.65%)  tempo=5.14s
+  semente  3: custo=6614 (gap 1.32%)  tempo=5.21s
+  semente  4: custo=6652 (gap 1.90%)  tempo=4.74s
+  semente  5: custo=6588 (gap 0.92%)  tempo=5.48s
+  semente  6: custo=6649 (gap 1.85%)  tempo=5.33s
+  semente  7: custo=6616 (gap 1.35%)  tempo=5.11s
+  semente  8: custo=6578 (gap 0.77%)  tempo=5.25s
+  semente  9: custo=6558 (gap 0.46%)  tempo=5.53s
+  semente 10: custo=6582 (gap 0.83%)  tempo=5.08s
+  => melhor=6558 (gap 0.46%)  média=6605.3  desvio=32.8  tempo médio=5.22s
+
+kroA200 (n=200, ótimo=29368, 10 réplicas, 120 iterações ILS)...
+  semente  1: custo=30224 (gap 2.91%)  tempo=9.11s
+  semente  2: custo=30802 (gap 4.88%)  tempo=10.15s
+  semente  3: custo=30483 (gap 3.80%)  tempo=9.83s
+  semente  4: custo=29994 (gap 2.13%)  tempo=9.11s
+  semente  5: custo=30091 (gap 2.46%)  tempo=9.62s
+  semente  6: custo=30172 (gap 2.74%)  tempo=9.48s
+  semente  7: custo=30160 (gap 2.70%)  tempo=9.76s
+  semente  8: custo=30075 (gap 2.41%)  tempo=8.57s
+  semente  9: custo=29964 (gap 2.03%)  tempo=9.66s
+  semente 10: custo=30220 (gap 2.90%)  tempo=9.41s
+  => melhor=29964 (gap 2.03%)  média=30218.5  desvio=251.2  tempo médio=9.47s
+
+Resultados salvos em:
+  /home/hatch/workspace/ect2524-work/projeto-final/resultados/resultados.csv
+  /home/hatch/workspace/ect2524-work/projeto-final/resultados/resultados.json
+
+## Tabela de resultados
+
+| Instância | n | Ótimo | Melhor | Média | Desvio padrão | Tempo médio (s) | Gap do melhor |
+|---|---|---|---|---|---|---|---|
+| berlin52 | 52 | 7542 | 7542 | 7564.7 | 55.5 | 0.83 | 0.00% |
+| kroA100 | 100 | 21282 | 21292 | 21338.8 | 46.8 | 3.22 | 0.05% |
+| ch150 | 150 | 6528 | 6558 | 6605.3 | 32.8 | 5.22 | 0.46% |
+| kroA200 | 200 | 29368 | 29964 | 30218.5 | 251.2 | 9.47 | 2.03% |
