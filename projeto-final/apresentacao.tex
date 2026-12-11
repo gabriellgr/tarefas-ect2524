@@ -1,0 +1,225 @@
+% Apresentação CURTA — Projeto Final (Unidade 2): Metaheurística para o TSP
+% Disciplina: ECT2524 — Introdução à Otimização (UFRN)
+% Autor: Gabriell Gregório de Oliveira (único integrante)
+% Apresentação: 11 de dezembro de 2026 (10 minutos no máximo; falar
+% tudo em ~5-6 minutos está ótimo — não é preciso encher o tempo).
+%
+% Versão curta: slides com poucos bullets curtos, para ler durante a
+% apresentação. A fala de cada slide está nas notas do apresentador
+% (\note{...}) — 2 a 4 frases curtas por slide.
+%
+% Compilação: pdflatex apresentacao.tex (duas vezes). Também compila no
+% Overleaf (compilador pdflatex). Para ver as notas ao lado, descomente a
+% linha \setbeameroption{show notes on second screen} abaixo.
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+% Tema limpo e paleta oceânica (mesma identidade dos slides de Deep Learning)
+\usetheme{Madrid}
+\definecolor{OceanDeep}{RGB}{6, 33, 58}
+\definecolor{OceanMid}{RGB}{11, 79, 122}
+\definecolor{OceanCyan}{RGB}{14, 140, 185}
+\setbeamercolor{structure}{fg{OceanMid}}
+\setbeamercolor{palette primary}{bg=OceanDeep,fg=white}
+\setbeamercolor{palette secondary}{bg=OceanMid,fg=white}
+\setbeamercolor{palette tertiary}{bg=OceanCyan,fg=white}
+\setbeamercolor{frametitle}{bg=OceanDeep,fg=white}
+\setbeamertemplate{navigation symbols}{}
+
+% \setbeameroption{show notes on second screen}
+
+\title[Projeto Final — TSP com ILS]{Metaheurística para o Problema do Caixeiro Viajante}
+\subtitle{Busca Local Iterada (ILS) — do 2-opt ao ótimo conhecido}
+\author{Gabriell Gregório de Oliveira}
+\institute{Universidade Federal do Rio Grande do Norte (UFRN) \\ ECT2524 — Introdução à Otimização \\ Projeto Final, Unidade 2}
+\date{11 de dezembro de 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------
+\begin{frame}
+  \titlepage
+  \vspace{-0.4cm}
+  \centering
+  \small Opção 1 — TSP \quad | \quad TSPLIB: berlin52, kroA100, ch150, kroA200 \quad | \quad \texttt{gabriellgr/tarefas-ect2524/projeto-final}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{01 \quad O problema}
+  \begin{itemize}
+    \item \textbf{TSP:} visitar cada cidade \textbf{uma vez} e voltar à origem, com o menor custo total.
+    \item \textbf{É NP-difícil:} o nº de rotas cresce fatorialmente — exato é inviável em instâncias grandes.
+    \item \textbf{Na prática:} rotas de entrega e logística — poucos \% a menos é economia real.
+    \item \textbf{Continua as Aulas 6 e 7:} NN + 2-opt, com um mecanismo para \textbf{escapar dos ótimos locais}.
+  \end{itemize}
+  \note{Bom dia. Sou Gabriell Gregório de Oliveira, e o meu projeto é uma metaheurística para o TSP: visitar cada cidade uma vez e voltar à origem, com o menor custo. O número de rotas cresce fatorialmente, então o exato é inviável em instâncias grandes. Na prática, isso é rota de entrega e logística. O trabalho continua as Aulas 6 e 7: NN e 2-opt, com um mecanismo para escapar dos ótimos locais.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{02 \quad Método: representação e vizinhança}
+  \begin{itemize}
+    \item \textbf{Solução:} uma \textbf{permutação} das cidades, ex.: $[1, 5, 3, \dots, 2]$.
+    \item \textbf{Custo:} soma das distâncias euclidianas \textbf{arredondadas} (TSPLIB, \texttt{EUC\_2D}).
+    \item \textbf{Vizinhança 2-opt:} remove 2 arestas e reconecta os segmentos \textbf{na ordem inversa}.
+    \item \textbf{Perturbação double-bridge (4-opt):} 4 cortes aleatórios — um 2-opt \textbf{não desfaz} esse movimento.
+  \end{itemize}
+  \note{Uma solução é uma permutação das cidades, e o custo é a soma das distâncias euclidianas arredondadas, como na TSPLIB. A vizinhança é o 2-opt: removo duas arestas e reconecto os segmentos na ordem inversa. A perturbação é o double-bridge: quatro cortes aleatórios. Um único 2-opt não desfaz esse movimento, então a busca muda de região.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{03 \quad Método: início, aceitação e parada}
+  \begin{itemize}
+    \item \textbf{Início:} NN \textbf{multi-start} (a partir de cada cidade) + 2-opt. É \textbf{determinístico}.
+    \item \textbf{Aceitação:} aceita a nova rota se o custo for \textbf{menor ou igual} ao atual.
+    \item \textbf{Reinício:} sem melhora por \textbf{30 iterações}, perturba a \textbf{melhor} rota.
+    \item \textbf{Parada:} iterações fixas — \textbf{300 / 200 / 150 / 120} (berlin52 / kroA100 / ch150 / kroA200).
+  \end{itemize}
+  \note{A solução inicial é o NN multi-start refinado pelo 2-opt, e ela é determinística — a aleatoriedade está só nas perturbações. Aceito a nova rota se o custo for menor ou igual ao atual. Sem melhora por 30 iterações, passo a perturbar a melhor rota. A parada é um número fixo de iterações: 300, 200, 150 e 120.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{04 \quad Instâncias utilizadas}
+  \begin{itemize}
+    \item Arquivos \texttt{.tsp} da \textbf{TSPLIB}, já em \texttt{data/} do repositório.
+    \item As \textbf{mesmas quatro} das avaliações anteriores.
+  \end{itemize}
+  \vspace{0.3cm}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Instância} & $\mathbf{n}$ & \textbf{Ótimo conhecido} & \textbf{Origem} \\
+    \midrule
+    berlin52 & 52 & 7.542 & 52 locais em Berlim \\
+    kroA100 & 100 & 21.282 & TSPLIB (Krolak) \\
+    ch150 & 150 & 6.528 & TSPLIB (Churritz) \\
+    kroA200 & 200 & 29.368 & TSPLIB (Krolak) \\
+    \bottomrule
+  \end{tabular}
+  \note{As instâncias são as quatro da TSPLIB que a disciplina já usava: berlin52, 52 cidades, ótimo 7.542; kroA100, 100 cidades, ótimo 21.282; ch150, 150 cidades, ótimo 6.528; e kroA200, 200 cidades, ótimo 29.368.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{05 \quad Protocolo experimental}
+  \begin{itemize}
+    \item \textbf{10 réplicas} por instância, sementes fixas de \textbf{1 a 10}.
+    \item \textbf{Parâmetros fixados antes} dos experimentos — sem ajuste por instância.
+    \item \textbf{Métricas:} melhor, média, desvio padrão, tempo médio e gap: $\text{gap} = \dfrac{UB - \text{ótimo}}{\text{ótimo}} \times 100$.
+    \item \textbf{Máquina:} Linux, AMD EPYC 9D25, 4 vCPUs, 7,8 GiB RAM, Python 3.12.3, 1 thread.
+  \end{itemize}
+  \note{Dez réplicas por instância, sementes fixas de 1 a 10, e os parâmetros foram fixados antes dos experimentos. Por instância, reporto o melhor, a média, o desvio padrão, o tempo médio e o gap. A máquina foi um AMD EPYC 9D25, Python 3.12.3, em um único núcleo.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{06 \quad Resultados}
+  \centering
+  \footnotesize
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    \textbf{Instância} & $\mathbf{n}$ & \textbf{Ótimo} & \textbf{Melhor} & \textbf{Média} & \textbf{Tempo médio} & \textbf{Gap} \\
+    \midrule
+    berlin52 & 52 & 7.542 & \textbf{7.542} & 7.564,7 & 0,83 s & \textbf{0,00\%} \\
+    kroA100 & 100 & 21.282 & \textbf{21.292} & 21.338,8 & 3,22 s & \textbf{0,05\%} \\
+    ch150 & 150 & 6.528 & \textbf{6.558} & 6.605,3 & 5,22 s & \textbf{0,46\%} \\
+    kroA200 & 200 & 29.368 & \textbf{29.964} & 30.218,5 & 9,47 s & \textbf{2,03\%} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.35cm}
+  \normalsize
+  \begin{itemize}
+    \item \textbf{berlin52 atingiu o ótimo (7.542) em 8 das 10 réplicas.}
+    \item Gap do melhor entre \textbf{0\% e 2,03\%}; gap médio \textbf{abaixo de 3\%} em todas.
+  \end{itemize}
+  \note{Em berlin52, o melhor foi 7.542, o ótimo, gap zero, em 0,83 segundo por réplica. Em kroA100, 21.292, gap de 0,05\%, em 3,22 segundos. Em ch150, 6.558, gap de 0,46\%, em 5,22 segundos. Em kroA200, 29.964, gap de 2,03\%, em 9,47 segundos. E berlin52 atingiu o ótimo em 8 das 10 réplicas.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{07 \quad Gap e tempo crescem com o tamanho}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95]
+        \draw[->] (0,0) -- (0,3.1);
+        \draw[->] (0,0) -- (6.6,0);
+        \foreach \y/\lbl in {0/0, 1/1, 2/2, 3/3} {
+          \draw (0,\y) -- (-0.08,\y) node[left] {\tiny \lbl\%};
+        }
+        \fill[OceanMid] (0.5,0) rectangle (1.5,0.06);
+        \fill[OceanMid] (2.0,0) rectangle (3.0,0.06);
+        \fill[OceanMid] (3.5,0) rectangle (4.5,0.55);
+        \fill[OceanMid] (5.0,0) rectangle (6.0,2.44);
+        \node[above] at (1.0,0.06) {\small \textbf{0,00\%}};
+        \node[above] at (2.5,0.06) {\small \textbf{0,05\%}};
+        \node[above] at (4.0,0.55) {\small \textbf{0,46\%}};
+        \node[above] at (5.5,2.44) {\small \textbf{2,03\%}};
+        \node[below] at (1.0,0) {\small berlin52};
+        \node[below] at (2.5,0) {\small kroA100};
+        \node[below] at (4.0,0) {\small ch150};
+        \node[below] at (5.5,0) {\small kroA200};
+      \end{tikzpicture}
+      \\[0.15cm]
+      \small Gap do melhor em relação ao ótimo conhecido.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{Tempo médio por réplica:}
+      \begin{itemize}
+        \item berlin52: \textbf{0,83 s}
+        \item kroA100: \textbf{3,22 s}
+        \item ch150: \textbf{5,22 s}
+        \item kroA200: \textbf{9,47 s}
+      \end{itemize}
+      \vspace{0.2cm}
+      Experimento completo (40 execuções): \textbf{3 min 7 s}, em Python puro, 1 núcleo.
+    \end{column}
+  \end{columns}
+  \note{O padrão é claro: gap e tempo crescem com o tamanho. O gap vai de 0\% a 2,03\%, e o tempo por réplica, de 0,83 a 9,47 segundos. O experimento completo levou 3 minutos e 7 segundos.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{08 \quad Análise}
+  \begin{itemize}
+    \item \textbf{O ganho veio da perturbação:} ILS melhorou a solução inicial em \textbf{todas} as instâncias ($-$4,08\%; $-$2,03\%; $-$3,12\%; $-$4,20\%).
+    \item \textbf{Método estável:} desvio padrão pequeno nas 3 primeiras (55,5; 46,8; 32,8).
+    \item \textbf{Exceção, kroA200:} desvio de \textbf{251,2} — espaço maior, menor orçamento (120 iterações).
+    \item \textbf{Dificuldade:} início determinístico limita a diversidade — semente 2 ficou em 30.802.
+  \end{itemize}
+  \note{O ganho veio da perturbação: o ILS melhorou a solução inicial em todas as instâncias, de 2 a 4 por cento. O método foi estável nas três primeiras. A exceção é kroA200, com desvio de 251,2: o espaço é maior e o orçamento, o menor. Uma dificuldade foi o início determinístico, que limita a diversidade — a semente 2 ficou em 30.802.}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{09 \quad Contribuições e limitações}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Contribuições}
+      \begin{itemize}
+        \item ILS em \textbf{Python puro}, sem dependências, validando as Aulas 6 e 7.
+        \item Protocolo \textbf{reprodutível}: 10 réplicas, sementes 1 a 10.
+        \item Gaps de \textbf{0\% a 2,03\%} em pouco mais de 3 minutos.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Limitações}
+      \begin{itemize}
+        \item Só as \textbf{4 instâncias} exigidas.
+        \item \textbf{Sem comparação} com outras metaheurísticas.
+        \item Orçamento \textbf{não calibrado} por busca de parâmetros.
+        \item Próximos passos: mais iterações em kroA200; outras perturbações.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \centering
+  \large \textbf{Obrigado!} \quad \small Código e relatório: \texttt{tarefas-ect2524/projeto-final}
+  \note{Para fechar: um ILS completo em Python puro, protocolo reproduzível, e gaps de 0\% a 2,03\% em pouco mais de 3 minutos. Como limitações, só as quatro instâncias exigidas, sem comparação com outras metaheurísticas, e o orçamento não foi calibrado. Próximos passos: mais iterações em kroA200 e outras perturbações. Obrigado!}
+\end{frame}
+
+\end{document}
