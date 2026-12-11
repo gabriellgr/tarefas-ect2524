@@ -194,32 +194,5 @@
   \note{O ganho veio da perturbação: o ILS melhorou a solução inicial em todas as instâncias, de 2 a 4 por cento. O método foi estável nas três primeiras. A exceção é kroA200, com desvio de 251,2: o espaço é maior e o orçamento, o menor. Uma dificuldade foi o início determinístico, que limita a diversidade — a semente 2 ficou em 30.802.}
 \end{frame}
 
-% ---------------------------------------------------------
-\begin{frame}{09 \quad Contribuições e limitações}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \textbf{Contribuições}
-      \begin{itemize}
-        \item ILS em \textbf{Python puro}, sem dependências, validando as Aulas 6 e 7.
-        \item Protocolo \textbf{reprodutível}: 10 réplicas, sementes 1 a 10.
-        \item Gaps de \textbf{0\% a 2,03\%} em pouco mais de 3 minutos.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \textbf{Limitações}
-      \begin{itemize}
-        \item Só as \textbf{4 instâncias} exigidas.
-        \item \textbf{Sem comparação} com outras metaheurísticas.
-        \item Orçamento \textbf{não calibrado} por busca de parâmetros.
-        \item Próximos passos: mais iterações em kroA200; outras perturbações.
-      \end{itemize}
-    \end{column}
-  \end{columns}
-
-  \vspace{0.4cm}
-  \centering
-  \large \textbf{Obrigado!} \quad \small Código e relatório: \texttt{tarefas-ect2524/projeto-final}
-  \note{Para fechar: um ILS completo em Python puro, protocolo reproduzível, e gaps de 0\% a 2,03\% em pouco mais de 3 minutos. Como limitações, só as quatro instâncias exigidas, sem comparação com outras metaheurísticas, e o orçamento não foi calibrado. Próximos passos: mais iterações em kroA200 e outras perturbações. Obrigado!}
-\end{frame}
 
 \end{document}
